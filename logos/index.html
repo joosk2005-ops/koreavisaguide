@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOREA VISA GUIDE 로고 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--blue:#008cff;--ink:#0a1f44;--muted:#5b6b82;--line:#e6edf5}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Pretendard Variable",Pretendard,sans-serif;color:var(--ink);background:#f5f8fc;padding:40px 20px;word-break:keep-all}
+  h1{font-size:26px;text-align:center}
+  .lead{text-align:center;color:var(--muted);margin:8px 0 32px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1120px;margin:0 auto}
+  .card{background:#fff;border-radius:20px;padding:24px;display:grid;gap:18px;box-shadow:0 6px 24px rgba(10,31,68,.06)}
+  .tag{font-size:13px;font-weight:800;color:var(--blue)}
+  .card h2{font-size:20px;margin-top:2px}
+  .card p{font-size:14px;color:var(--muted);line-height:1.65}
+  .demo{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;align-items:center;min-height:72px}
+  .demo.dark{background:#0a1f44;border-color:#0a1f44}
+  .lockup{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+  .lockup svg{width:38px;height:38px;flex:none}
+  .wm{font-size:21px;line-height:1.1}
+  .wm b{color:var(--blue)}
+  .dark .wm{color:#fff}
+  .stack{display:grid;line-height:1.05}
+  .stack .top{font-size:19px}
+  .stack .bot{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.2px}
+  .dark .stack .top{color:#fff}
+  .dark .stack .bot{color:#9fb3cc}
+  .icons{display:flex;gap:14px;align-items:flex-end}
+  .icons div{display:grid;gap:6px;justify-items:center;font-size:11px;color:var(--muted)}
+  .app{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+  .app svg{width:46px;height:46px}
+  .fav svg{width:16px;height:16px}.mid svg{width:32px;height:32px}
+  .dark .app{background:#0a1f44}
+  .c-dark circle,.c-dark path{stroke:#fff}
+  .c-dark path[stroke="#0a1f44"]{stroke:#7cc4ff}
+  .c-dark circle[fill="#008cff"]{fill:#fff}
+</style>
+</head>
+<body>
+<h1>KOREA VISA GUIDE 로고 시안 3가지</h1>
+<p class="lead">모두 사이트의 파란색(#008cff)과 Pretendard 글꼴을 그대로 씁니다. 헤더 · 어두운 배경 · 아이콘 크기에서 비교해 보세요.</p>
+
+<div class="grid">
+  <!-- A -->
+  <section class="card">
+    <div><span class="tag">시안 A</span><h2>패스포트 체크</h2></div>
+    <p>여권 위에 지구본, 오른쪽 아래 체크 배지. "여권·비자를 확실하게 처리해 준다"는 뜻이 가장 직관적으로 전달됩니다. 외국인 고객이 처음 봐도 무슨 사이트인지 바로 압니다.</p>
+    <div class="demo"><span class="lockup" data-logo="a"></span></div>
+    <div class="demo dark"><span class="lockup" data-logo="a"></span></div>
+    <div class="icons"><div class="app" data-icon="a"></div><div class="mid" data-icon="a"></div><div class="fav" data-icon="a"></div></div>
+  </section>
+
+  <!-- B -->
+  <section class="card">
+    <div><span class="tag">시안 B</span><h2>K-루트</h2></div>
+    <p>KOREA의 K 다리 끝이 화살표로 꺾여 "길을 안내한다(GUIDE)"는 뜻을 담았습니다. 가장 단순하고 현대적이라 파비콘·앱 아이콘·명함에서 가장 또렷하게 보입니다.</p>
+    <div class="demo"><span class="lockup" data-logo="b"></span></div>
+    <div class="demo dark"><span class="lockup" data-logo="b"></span></div>
+    <div class="icons"><div class="app" data-icon="b"></div><div class="mid" data-icon="b"></div><div class="fav" data-icon="b"></div></div>
+  </section>
+
+  <!-- C -->
+  <section class="card">
+    <div><span class="tag">시안 C</span><h2>비자 스탬프</h2></div>
+    <p>출입국 심사 도장을 모티프로 KV(Korea Visa) 모노그램을 넣었습니다. 살짝 기울어진 도장 느낌이라 공신력·전문성이 강조되고, 서류·견적서에 찍듯이 쓰기 좋습니다.</p>
+    <div class="demo"><span class="lockup" data-logo="c"></span></div>
+    <div class="demo dark"><span class="lockup c-dark" data-logo="c"></span></div>
+    <div class="icons"><div class="app" data-icon="c"></div><div class="mid" data-icon="c"></div><div class="fav" data-icon="c"></div></div>
+  </section>
+</div>
+
+<script>
+  const files = { a: 'a-passport.svg', b: 'b-route.svg', c: 'c-stamp.svg' };
+  const marks = {
+    a: '<span class="wm">KOREA VISA <b>GUIDE</b></span>',
+    b: '<span class="stack"><span class="top">KOREA VISA GUIDE</span><span class="bot">출입국·비자 전문 행정사사무소 이룸</span></span>',
+    c: '<span class="wm"><b>KOREA</b> VISA GUIDE</span>'
+  };
+  Promise.all(Object.entries(files).map(([k, f]) => fetch(f).then(r => r.text()).then(svg => [k, svg]))).then(list => {
+    const svgs = Object.fromEntries(list);
+    document.querySelectorAll('[data-logo]').forEach(el => el.innerHTML = svgs[el.dataset.logo] + marks[el.dataset.logo]);
+    document.querySelectorAll('[data-icon]').forEach(el => {
+      el.innerHTML = svgs[el.dataset.icon];
+      const label = el.classList.contains('app') ? '앱 아이콘' : el.classList.contains('mid') ? '32px' : '16px 파비콘';
+      el.title = label;
+    });
+  });
+</script>
+</body>
+</html>

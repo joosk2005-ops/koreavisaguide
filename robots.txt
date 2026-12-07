@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pages-src/
+Disallow: /logos/
+
+Sitemap: https://koreavisaguide.com/sitemap.xml
