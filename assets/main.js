@@ -422,6 +422,52 @@ function initToc() {
   map.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 }
 
+/* ---------- Home welcome popup (free consultation) ---------- */
+// 메인 페이지에서만 표시. '오늘 하루 보지 않기'를 누르면 그날(현지 날짜)은 다시 뜨지 않습니다.
+function initPopup() {
+  if (document.body.classList.contains('detail') || !$('#services')) return;
+  const KEY = 'kvg-popup-hide';
+  const today = new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD
+  try { if (localStorage.getItem(KEY) === today) return; } catch (e) {}
+
+  const icon = k => { const q = $(`.quick [data-messenger="${k}"] svg`); return q ? q.outerHTML : ''; };
+  const ms = [['kakao', 'KakaoTalk'], ['wechat', 'WeChat'], ['whatsapp', 'WhatsApp'], ['line', 'LINE']];
+  const d = document.createElement('div');
+  d.className = 'pop'; d.id = 'welcomePop';
+  d.innerHTML =
+    '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">' +
+      '<button type="button" class="pop-x" aria-label="닫기">×</button>' +
+      '<span class="pop-label">FREE CONSULTATION</span>' +
+      '<h2 id="popTitle">비자 고민, <em>무료로 먼저</em><br>상담받아 보세요</h2>' +
+      '<p class="pop-desc">가능한 체류자격과 진행 절차, 최종 비용까지<br>행정사가 직접 확인해 안내해 드립니다.</p>' +
+      '<div class="pop-ms">' + ms.map(([k, n]) => `<a href="#" data-messenger="${k}" class="pm-${k}">${icon(k)}${n}</a>`).join('') + '</div>' +
+      '<a class="btn btn-primary pop-cta" href="#contact">무료상담 신청하기</a>' +
+      '<a class="pop-tel" href="tel:+821025181363">전화 상담 010-2518-1363</a>' +
+      '<div class="pop-foot"><button type="button" class="pop-today">오늘 하루 보지 않기</button><button type="button" class="pop-close">닫기</button></div>' +
+    '</div>';
+  document.body.appendChild(d);
+
+  let last = null;
+  const close = () => {
+    d.classList.remove('open');
+    document.documentElement.classList.remove('pop-lock');
+    if (last && last.focus) last.focus();
+  };
+  d.addEventListener('click', e => {
+    if (e.target === d || e.target.closest('.pop-x, .pop-close')) close();
+    else if (e.target.closest('.pop-today')) { try { localStorage.setItem(KEY, today); } catch (err) {} close(); }
+    else if (e.target.closest('.pop-cta')) close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && d.classList.contains('open')) close(); });
+  setTimeout(() => {
+    last = document.activeElement;
+    d.classList.add('open');
+    document.documentElement.classList.add('pop-lock');
+    d.querySelector('.pop-x').focus({ preventScroll: true });
+  }, 600);
+}
+
+initPopup();
 initPrices();
 initSvcTabs();
 initTopicSelect();
