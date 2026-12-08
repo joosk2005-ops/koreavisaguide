@@ -281,10 +281,11 @@ function initSearch() {
   if (!$('#q')) return;
   const seen = new Set();
   const index = [];
-  $$('.gnb .sub a').forEach(a => {
+  $$('.gnb .sub a, .gnb .mega-col a').forEach(a => {
     const href = a.getAttribute('href');
     if (seen.has(href)) return; seen.add(href);
-    const group = a.closest('li').querySelector(':scope > a').textContent.trim();
+    const col = a.closest('.mega-col');
+    const group = col ? col.querySelector('b').textContent.trim() : a.closest('li').querySelector(':scope > a').textContent.trim();
     index.push({ t: a.textContent.trim(), href, group });
   });
   const extra = { '/top-tier': '톱티어 탑티어 최우수인재 F-2-T E-7-T D-10-T', '/k-star': '케이스타 이공계 석사 박사 유학생 F-2-7S 영주', '/digital-nomad': '디지털 노마드 워케이션 원격근무 F-1-D', '/oasis-startup': '오아시스 창업 스타트업 기술창업 D-8-4 D-10-2 D-9 무역', '/regional-visa': '지역특화 인구감소 F-2-R E-7-4R F-4-R 광역형', '/pr-5years': '영주권 F-5', '/e7-visa': '취업 비자 회사 E7', '/f61-spouse': '결혼 배우자 F6', '/f4-issue': '동포 F4', '/d9-trade': '무역 경영 D9 D-9-1 D-9-4 D-9-5 개인사업자', '/e74-skilled': '숙련기능 E-7-4 E74 점수제 고용허가 E-9 전환', '/e7s-visa': 'E-7-S 네거티브 고소득 첨단', '/e7m-kcore': 'K-CORE E-7-M 제조업 숙련', '/c3-c4-invitation': 'C-3 C-4 단기 초청 출장 상용 단기취업 사증발급인정서', '/study-visa': '유학 어학연수 D-2 D-4 시간제취업 아르바이트 알바', '/d10-jobseeking': '구직 D-10 D-10-1 졸업 인턴', '/f15-parents': '부모 초청 F-1-5 결혼이민자 부모 출산 육아', '/naturalization': '귀화 일반귀화 간이귀화 국적 취득 F-5', '/h2-to-f4': 'H-2 방문취업 F-4 전환 동포 통합' };
@@ -318,9 +319,14 @@ function initSearch() {
 }
 
 /* ---------- Mobile drawer ---------- */
+function initGnb() {
+  $$('.gnb a').forEach(a => a.addEventListener('click', () => a.blur()));
+}
 function initDrawer() {
   const drawer = $('#drawer'), btn = $('#menuBtn');
+  const group = (label, subs) => `<div class="acc-group"><button type="button">${label}</button><ul>${subs.map(a => `<li><a href="${a.getAttribute('href')}">${a.textContent}</a></li>`).join('')}</ul></div>`;
   $('#drawerMenu').innerHTML = $$('.gnb > li').map(li => {
+    if (li.classList.contains('has-mega')) return $$('.mega-col', li).map(col => group(col.querySelector('b').textContent, $$('a', col))).join('');
     const top = li.querySelector(':scope > a');
     const subs = $$('.sub a', li);
     if (!subs.length) return `<div class="acc-group"><button onclick="location.href='${top.getAttribute('href')}'">${top.textContent}</button></div>`;
@@ -423,4 +429,5 @@ initDetailPrice();
 initToc();
 initSearch();
 initDrawer();
+initGnb();
 initMisc();
