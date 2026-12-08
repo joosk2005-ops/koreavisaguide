@@ -44,11 +44,11 @@ ${slug === "404" ? "<meta name=\"robots\" content=\"noindex\">" : `<link rel="ca
 <meta property="og:title" content="${meta.title} | KOREA VISA GUIDE">
 <meta property="og:description" content="${meta.description}">
 <meta property="og:url" content="${url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#008cff">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<meta name="theme-color" content="#16191f">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
-<meta property="og:image" content="https://koreavisaguide.com/img/og.png">
+<meta property="og:image" content="https://koreavisaguide.com/img/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="KOREA VISA GUIDE">

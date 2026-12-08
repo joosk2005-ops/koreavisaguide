@@ -458,13 +458,13 @@ ul{list-style:none}
 .form .agree small{font-size:12px;font-weight:400;color:var(--ink-3,#6b7280);line-height:1.5}
 .form-trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 
-/* Logo: visa stamp mark + wordmark */
-.logo{display:inline-flex;align-items:center;gap:9px;--lm-c:var(--blue);--lm-a:#0a1f44}
-.logo-mark{width:1.45em;height:1.45em;flex:none}
-.logo-mark .lm-c{stroke:var(--lm-c)}.logo-mark .lm-a{stroke:var(--lm-a)}.logo-mark .lm-dot{fill:var(--lm-c)}
-.logo-text b{color:var(--blue);font-weight:800}
-.footer .logo{display:inline-flex;--lm-c:#fff;--lm-a:#7cc4ff}
-.footer .logo-text b{color:#7cc4ff}
+/* Logo: koreavisa.guide wordmark */
+.logo{display:inline-flex;align-items:baseline;color:var(--ink);font-weight:800;letter-spacing:-1.2px;line-height:1}
+.logo .wm i{font-style:normal;color:var(--blue);margin:0 1px}
+.logo .wm em{font-style:normal;font-weight:400;color:#6b7280;letter-spacing:-.8px}
+.footer .logo{color:#fff}
+.footer .logo .wm i{color:#7cc4ff}
+.footer .logo .wm em{color:#a9b3c1}
 /* Location map */
 .map-embed{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:#eef3f8}
 .map-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
