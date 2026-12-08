@@ -216,6 +216,28 @@ function initPrices() {
   $$('[data-tab]').forEach(a => a.addEventListener('click', () => renderPrices(a.dataset.tab)));
 }
 
+/* ---------- Services category tabs ---------- */
+function initSvcTabs() {
+  const tabs = $$('.svc-tab'); if (!tabs.length) return;
+  const show = (k, focus) => tabs.forEach(b => {
+    const on = b.dataset.svc === k;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    $('#svc-' + b.dataset.svc).hidden = !on;
+    if (!on) return;
+    if (focus) b.focus({ preventScroll: true });
+    const row = b.parentElement;
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft - 18 });
+  });
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => show(b.dataset.svc));
+    b.addEventListener('keydown', e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.svc, true);
+    });
+  });
+  show(tabs[0].dataset.svc);
+}
+
 /* ---------- Topic auto-select (모든 페이지) ---------- */
 function initTopicSelect() {
   // '상담 신청' → 상담분야 자동 선택
@@ -395,6 +417,7 @@ function initToc() {
 }
 
 initPrices();
+initSvcTabs();
 initTopicSelect();
 initDetailPrice();
 initToc();
