@@ -332,6 +332,7 @@ ul{list-style:none}
 
 .callout{margin-top:16px;border-radius:14px;padding:16px 18px;background:#fff8e1;border:1px solid #ffe08a;color:#6b4f00;font-size:14.5px}
 .callout.blue{background:var(--blue-50);border-color:var(--blue-100);color:#0b4a85}
+.callout.red{background:#fff1f0;border-color:#ffc9c4;color:#8a1f12}
 .callout b{font-weight:800}
 
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}

@@ -23,7 +23,7 @@ const OFFICE_EMAIL = 'joosk1363@gmail.com';
 // fee: 부가세 포함 원 단위(모든 금액은 '~' 시작가로 표시)
 // cat: 메인 가격표 탭 / key: 신규비자 카드·상세페이지 대표 항목 / page: 상세페이지에만 나오는 추가 항목
 const PRICES = [
-  { cat: 'new', name: 'Top-Tier 비자 (F-2-T)', sub: '거주 사증발급·자격변경', fee: 1650000, period: '4~8주', note: '추천기관 서류 준비 포함', url: '/top-tier', key: 'top-tier', isNew: true },
+  { cat: 'new', name: 'Top-Tier 비자 (F-2-T 거주)', sub: '거주 사증발급·자격변경', fee: 1650000, period: '4~8주', note: '추천기관 서류 준비 포함', url: '/top-tier', key: 'top-tier', isNew: true },
   { cat: 'new', name: 'K-STAR 비자트랙 (F-2-7S)', sub: '선정대학 추천자 거주 자격변경', fee: 660000, period: '3~6주', note: '영주(F-5-S1) 전환 별도', url: '/k-star', key: 'k-star', isNew: true },
   { cat: 'new', name: '디지털노마드 (F-1-D)', sub: '사증발급 서류 준비·검토', fee: 440000, period: '2~4주', note: '동반가족 1인당 추가', url: '/digital-nomad', key: 'digital-nomad', isNew: true },
   { cat: 'new', name: 'OASIS 창업이민 (D-10-2 → D-8-4)', sub: '점수 설계·법인설립 연계', fee: 1100000, period: '4~8주', note: 'OASIS 교육 수강은 본인', url: '/oasis-startup', key: 'oasis', isNew: true },
@@ -78,15 +78,30 @@ const PRICES = [
   { cat: 'invest', name: 'D-7 주재원비자', sub: '사증발급인정서 / 자격변경', fee: 660000, period: '2~4주', note: '', url: '/d7-expatriate', key: 'd7' },
   { cat: 'invest', name: '공익투자 이민 (IISPB)', sub: '거주(F-2) 자격변경', fee: 1320000, period: '4~8주', note: '', url: '/iispb-invest', key: 'iispb' },
   { cat: 'invest', name: '부동산투자 이민 (IISRE)', sub: '거주(F-2) 자격변경', fee: 1320000, period: '4~8주', note: '', url: '/iisre-realestate', key: 'iisre' },
+  { cat: 'invest', name: 'D-9 무역경영비자', sub: '무역업(D-9-1) · 개인사업자(D-9-4·5)', fee: 880000, period: '3~5주', note: '무역협회 고유번호 발급 안내 포함', url: '/d9-trade', key: 'd9' },
 
   { cat: 'work', name: 'E-7 전문취업비자', sub: '사증발급인정서 / 자격변경', fee: 770000, period: '3~6주', note: '고용사유서 작성 포함', url: '/e7-visa', key: 'e7' },
   { cat: 'work', name: 'E-6 예술흥행비자', sub: '공연 추천 · 사증발급인정서', fee: 660000, period: '3~5주', note: '', url: '/e6-visa', key: 'e6' },
   { cat: 'work', name: 'F-2-R · E-7-4R 비자', sub: '지자체 추천 · 자격변경', fee: 550000, period: '3~6주', note: '', url: '/f2r-e74r', key: 'f2r' },
+  { cat: 'work', name: 'E-7-4 숙련기능인력', sub: 'E-9 · E-10 · H-2 → E-7-4 자격변경', fee: 660000, period: '3~6주', note: '점수 진단 포함', url: '/e74-skilled', key: 'e74' },
+  { cat: 'work', name: 'E-7-S 네거티브 방식 전문인력', sub: '고소득자(S1) · 첨단산업(S2)', fee: 880000, period: '3~6주', note: '', url: '/e7s-visa', key: 'e7s' },
+  { cat: 'work', name: 'E-7-M K-CORE 비자', sub: '육성형 전문기술학과 졸업자 자격변경', fee: 660000, period: '2~4주', note: '', url: '/e7m-kcore', key: 'e7m' },
+  { cat: 'work', name: 'C-3 · C-4 단기 초청', sub: '바이어 · 기술자 · 공연 · 행사 초청', fee: 330000, period: '1~3주', note: '초청장 작성 포함', url: '/c3-c4-invitation', key: 'c34' },
+  { cat: 'study', name: 'D-2 유학 · D-4 어학연수', sub: '사증발급인정서 / 자격변경', fee: 440000, period: '2~4주', note: '', url: '/study-visa', key: 'study' },
+  { cat: 'study', name: 'D-10 구직비자', sub: '일반구직 · 기술창업준비 · 첨단기술인턴', fee: 440000, period: '2~4주', note: '', url: '/d10-jobseeking', key: 'd10' },
+  { page: 'study', name: '시간제취업 허가', sub: '유학생 체류자격외활동', fee: 110000, period: '1주', note: '' },
+  { page: 'study', name: '유학생 체류기간 연장 · 학교 변경', sub: '', fee: 220000, period: '1~3주', note: '' },
+  { page: 'd10', name: 'D-10 → E-7 자격변경', sub: '취업 확정 후', fee: 660000, period: '3~6주', note: '' },
+  { page: 'e74', name: 'E-7-4 체류기간 연장 · 근무처 변경', sub: '', fee: 330000, period: '1~3주', note: '' },
+  { page: 'e74', name: '동반가족 (F-3)', sub: '한국어 요건 충족 시', fee: 330000, period: '2~4주', note: '' },
+  { page: 'c34', name: 'C-4 근무처 변경 · 추가', sub: '', fee: 330000, period: '1~2주', note: '' },
 
   { cat: 'marriage', name: 'F-6-1 국민의 배우자', sub: '사증발급인정서 / 자격변경', fee: 660000, period: '4~8주', note: '', url: '/f61-spouse', key: 'f61' },
   { cat: 'marriage', name: 'F-6-2 자녀양육', sub: '자격변경 · 연장', fee: 770000, period: '4~8주', note: '', url: '/f62-childcare', key: 'f62' },
   { cat: 'marriage', name: 'F-6-3 혼인단절', sub: '배우자 사망 · 이혼', fee: 770000, period: '4~8주', note: '실태조사 대응 포함', url: '/f63-divorce', key: 'f63' },
-  { cat: 'marriage', name: '혼인귀화', sub: '간이귀화 허가 신청', fee: 880000, period: '접수 후 1년 내외', note: '', url: '/marriage-naturalization', key: 'natm' },
+  { cat: 'marriage', name: 'F-1-5 결혼이민자 부모 초청', sub: '임신 · 자녀양육 · 인도적 사정', fee: 440000, period: '2~4주', note: '초청장 · 신원보증서 작성 포함', url: '/f15-parents', key: 'f15' },
+  { page: 'f15', name: 'F-1-5 체류기간 연장', sub: '1회 1년', fee: 220000, period: '1~2주', note: '' },
+  { cat: 'overseas', name: '혼인귀화', sub: '간이귀화 허가 신청', fee: 880000, period: '접수 후 1년 내외', note: '', url: '/marriage-naturalization', key: 'natm' },
   { page: 'f61', name: 'F-6-1 체류기간 연장', sub: '정상 혼인 유지', fee: 330000, period: '1~3주', note: '' },
   { page: 'f61', name: 'F-6-1 연장 (별거 · 이혼소송 중)', sub: '소송 중 체류 유지', fee: 440000, period: '2~4주', note: '' },
   { page: 'f61', name: '소득요건 보완 검토', sub: '가족 소득 · 재산 합산, 건보료 추정소득', fee: 110000, period: '3일', note: '본 업무 진행 시 차감' },
@@ -99,7 +114,7 @@ const PRICES = [
 
   { cat: 'residence', name: 'F-2-7 점수제 거주', sub: '점수 검토 · 자격변경', fee: 550000, period: '3~6주', note: '', url: '/f27-point', key: 'f27' },
   { cat: 'residence', name: 'F-2-99 장기체류 거주', sub: '자격변경', fee: 550000, period: '3~6주', note: '', url: '/f299-longterm', key: 'f299' },
-  { cat: 'residence', name: 'F-3 동반비자', sub: '사증발급인정서 / 자격변경', fee: 330000, period: '2~4주', note: '1인 기준', url: '/f3-dependent', key: 'f3' },
+  { cat: 'marriage', name: 'F-3 동반비자', sub: '사증발급인정서 / 자격변경', fee: 330000, period: '2~4주', note: '1인 기준', url: '/f3-dependent', key: 'f3' },
   { cat: 'residence', name: '기타 거주 (F-2-2 · F-2-3 · F-2-15 등)', sub: '자격변경 · 연장', fee: 550000, period: '3~6주', note: '', url: '/other-residence', key: 'f2etc' },
   { page: 'f27', name: 'F-2-7 점수 진단', sub: '점수표 계산 · 체류기간 예측', fee: 110000, period: '2일', note: '본 업무 진행 시 차감' },
   { page: 'f27', name: 'F-2-7 체류기간 연장', sub: '점수 재심사', fee: 330000, period: '1~3주', note: '' },
@@ -111,10 +126,10 @@ const PRICES = [
   { page: 'f2etc', name: 'F-2-15 자녀양육 거주', sub: 'F-6-2 → F-2-15', fee: 660000, period: '4~8주', note: '실태조사 대응 포함' },
   { page: 'f2etc', name: 'F-2-3 영주권자 배우자', sub: '사증발급인정서 / 자격변경', fee: 550000, period: '3~6주', note: '' },
 
-  { cat: 'pr', name: '영주권 (F-5) — 결혼이민자', sub: 'F-5-2', fee: 770000, period: '3~6개월', note: '', url: '/pr-marriage', key: 'prm' },
-  { cat: 'pr', name: '영주권 (F-5) — 재외동포', sub: 'F-5-6 등', fee: 660000, period: '3~6개월', note: '', url: '/pr-overseas', key: 'pro' },
-  { cat: 'pr', name: '영주권 (F-5) — 5년 이상 체류자', sub: 'F-5-1 등', fee: 880000, period: '3~6개월', note: '', url: '/pr-5years', key: 'pr5' },
-  { cat: 'pr', name: '영주권 (F-5) — 기타 (점수제·학위·박사 등)', sub: 'F-5-16 · F-5-10 · F-5-9 등', fee: 770000, period: '3~6개월', note: '', url: '/pr-etc', key: 'pretc' },
+  { cat: 'residence', name: '영주권 (F-5) — 결혼이민자', sub: 'F-5-2', fee: 770000, period: '3~6개월', note: '', url: '/pr-marriage', key: 'prm' },
+  { cat: 'residence', name: '영주권 (F-5) — 재외동포', sub: 'F-5-6 등', fee: 660000, period: '3~6개월', note: '', url: '/pr-overseas', key: 'pro' },
+  { cat: 'residence', name: '영주권 (F-5) — 5년 이상 체류자', sub: 'F-5-1 등', fee: 880000, period: '3~6개월', note: '', url: '/pr-5years', key: 'pr5' },
+  { cat: 'residence', name: '영주권 (F-5) — 기타 (점수제·학위·박사 등)', sub: 'F-5-16 · F-5-10 · F-5-9 등', fee: 770000, period: '3~6개월', note: '', url: '/pr-etc', key: 'pretc' },
   { page: 'prm', name: 'F-5-3 국민의 미성년 자녀', sub: '거주(F-2-2) 2년 이상', fee: 550000, period: '3~6개월', note: '' },
   { page: 'prm', name: '자녀양육자 · 혼인단절자 영주', sub: 'F-6-2 · F-6-3 → F-5-2', fee: 880000, period: '3~6개월', note: '실태조사 대응 포함' },
   { page: 'prm', name: '영주증 재발급', sub: '10년 주기 갱신', fee: 110000, period: '2~4주', note: '' },
@@ -130,6 +145,8 @@ const PRICES = [
   { cat: 'overseas', name: '국적상실신고', sub: '', fee: 330000, period: '2~3개월', note: '', url: '/nationality-loss', key: 'natloss' },
   { cat: 'overseas', name: '국적회복', sub: '국적회복허가 신청', fee: 880000, period: '접수 후 1년 내외', note: '', url: '/nationality-restore', key: 'natrest' },
   { cat: 'overseas', name: '복수국적 (외국국적불행사 서약)', sub: '', fee: 440000, period: '1~2개월', note: '', url: '/dual-nationality', key: 'dual' },
+  { cat: 'overseas', name: '귀화 (일반 · 간이)', sub: '귀화허가 신청', fee: 1100000, period: '접수 후 1년 내외', note: '', url: '/naturalization', key: 'natg' },
+  { cat: 'overseas', name: 'H-2 → F-4 전환', sub: '동포 체류자격 통합 자격변경', fee: 220000, period: '1~3주', note: "정부 수수료 '27년 말까지 면제", url: '/h2-to-f4', key: 'h2f4' },
   { page: 'f4', name: 'H-2 → F-4 자격변경', sub: '기존 사업장 취업 특례 포함', fee: 440000, period: '2~4주', note: '' },
   { page: 'f4', name: 'F-4 체류기간 연장', sub: '한국어 입증 시 3년', fee: 220000, period: '1~3주', note: '' },
   { page: 'f4', name: '국적상실신고 + F-4 동시 진행', sub: '국적 정리부터 비자까지', fee: 550000, period: '2~3개월', note: '' },
@@ -153,11 +170,11 @@ const PRICES = [
 
 const CATS = [
   { id: 'new', label: '신규비자' },
-  { id: 'invest', label: '투자' },
+  { id: 'invest', label: '투자·사업' },
   { id: 'work', label: '취업' },
-  { id: 'marriage', label: '결혼' },
-  { id: 'residence', label: '거주' },
-  { id: 'pr', label: '영주권' },
+  { id: 'study', label: '유학·구직' },
+  { id: 'marriage', label: '결혼·가족' },
+  { id: 'residence', label: '거주·영주' },
   { id: 'overseas', label: '재외동포·국적' },
   { id: 'review', label: '사범심사' },
   { id: 'all', label: '전체' }
@@ -205,17 +222,11 @@ function initTopicSelect() {
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-topic]'); if (!a) return;
     const p = PRICES.find(x => x.name === a.dataset.topic);
-    const map = { new: null, invest: '투자', work: '취업', marriage: '결혼', residence: '거주', pr: '영주권', overseas: '재외동포·국적', review: '사범심사' };
     const sel = $('#topicSelect');
-    let label = p && map[p.cat];
-    if (p && ['e7', 'e6', 'f2r'].includes(p.key || p.page)) label = '취업';
-    else if (p && ['tempr', 'appeal', 'crim'].includes(p.key || p.page)) label = '사범심사';
-    else if (p && ['f4', 'natloss', 'natrest', 'dual'].includes(p.key || p.page)) label = '재외동포·국적';
-    else if (p && ['prm', 'pro', 'pr5', 'pretc'].includes(p.key || p.page)) label = '영주권';
-    else if (p && ['f27', 'f299', 'f3', 'f2etc'].includes(p.key || p.page)) label = '거주';
-    else if (p && ['f61', 'f62', 'f63', 'natm'].includes(p.key || p.page)) label = '결혼';
-    else if (p && ['fdi', 'branch', 'liaison', 'd8', 'd7', 'iispb', 'iisre'].includes(p.key || p.page)) label = '투자';
-    else if (p && (p.cat === 'new' || p.page)) label = { 'top-tier': 'Top-Tier', 'k-star': 'K-STAR', 'digital-nomad': '디지털노마드 (F-1-D)', oasis: 'OASIS 창업이민', regional: '지역특화형' }[p.key || p.page];
+    const labels = { invest: '투자·사업', work: '취업', study: '유학·구직', marriage: '결혼·가족', residence: '거주·영주', overseas: '재외동포·국적', review: '사범심사' };
+    const newLabels = { 'top-tier': 'Top-Tier', 'k-star': 'K-STAR', 'digital-nomad': '디지털노마드 (F-1-D)', oasis: 'OASIS 창업이민', regional: '지역특화형' };
+    const main = p && (p.cat ? p : PRICES.find(x => x.key === p.page));
+    let label = main && (main.cat === 'new' ? newLabels[main.key] : labels[main.cat]);
     if (label) sel.value = label;
     const msg = $('#contactForm textarea');
     if (!msg.value) msg.value = `[${a.dataset.topic}] 문의드립니다.\n`;
@@ -254,7 +265,7 @@ function initSearch() {
     const group = a.closest('li').querySelector(':scope > a').textContent.trim();
     index.push({ t: a.textContent.trim(), href, group });
   });
-  const extra = { '/top-tier': '톱티어 탑티어 최우수인재 F-2-T E-7-T D-10-T', '/k-star': '케이스타 이공계 석사 박사 유학생 F-2-7S 영주', '/digital-nomad': '디지털 노마드 워케이션 원격근무 F-1-D', '/oasis-startup': '오아시스 창업 스타트업 기술창업 D-8-4 D-10-2 D-9 무역', '/regional-visa': '지역특화 인구감소 F-2-R E-7-4R F-4-R 광역형', '/pr-5years': '영주권 F-5', '/e7-visa': '취업 비자 회사 E7', '/f61-spouse': '결혼 배우자 F6', '/f4-issue': '동포 F4' };
+  const extra = { '/top-tier': '톱티어 탑티어 최우수인재 F-2-T E-7-T D-10-T', '/k-star': '케이스타 이공계 석사 박사 유학생 F-2-7S 영주', '/digital-nomad': '디지털 노마드 워케이션 원격근무 F-1-D', '/oasis-startup': '오아시스 창업 스타트업 기술창업 D-8-4 D-10-2 D-9 무역', '/regional-visa': '지역특화 인구감소 F-2-R E-7-4R F-4-R 광역형', '/pr-5years': '영주권 F-5', '/e7-visa': '취업 비자 회사 E7', '/f61-spouse': '결혼 배우자 F6', '/f4-issue': '동포 F4', '/d9-trade': '무역 경영 D9 D-9-1 D-9-4 D-9-5 개인사업자', '/e74-skilled': '숙련기능 E-7-4 E74 점수제 고용허가 E-9 전환', '/e7s-visa': 'E-7-S 네거티브 고소득 첨단', '/e7m-kcore': 'K-CORE E-7-M 제조업 숙련', '/c3-c4-invitation': 'C-3 C-4 단기 초청 출장 상용 단기취업 사증발급인정서', '/study-visa': '유학 어학연수 D-2 D-4 시간제취업 아르바이트 알바', '/d10-jobseeking': '구직 D-10 D-10-1 졸업 인턴', '/f15-parents': '부모 초청 F-1-5 결혼이민자 부모 출산 육아', '/naturalization': '귀화 일반귀화 간이귀화 국적 취득 F-5', '/h2-to-f4': 'H-2 방문취업 F-4 전환 동포 통합' };
   const norm = s => s.toLowerCase().replace(/[\s\-·()]/g, '');
   const input = $('#q'), box = $('#searchResults');
   let active = -1, results = [];
