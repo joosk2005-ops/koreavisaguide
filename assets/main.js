@@ -24,9 +24,9 @@ const OFFICE_EMAIL = 'joosk1363@gmail.com';
 // cat: 메인 가격표 탭 / key: 신규비자 카드·상세페이지 대표 항목 / page: 상세페이지에만 나오는 추가 항목
 const PRICES = [
   { cat: 'new', name: 'Top-Tier 비자 (F-2-T 거주)', sub: '거주 사증발급·자격변경', fee: 550000, period: '4~8주', note: '추천기관 서류 준비 포함', url: '/top-tier', key: 'top-tier', isNew: true },
-  { cat: 'new', name: 'K-STAR 비자트랙 (F-2-7S)', sub: '선정대학 추천자 거주 자격변경', fee: 550000, period: '3~6주', note: '영주(F-5-S1) 전환 별도', url: '/k-star', key: 'k-star', isNew: true },
-  { cat: 'new', name: '디지털노마드 (F-1-D)', sub: '사증발급 서류 준비·검토', fee: 440000, period: '2~4주', note: '동반가족 1인당 추가', url: '/digital-nomad', key: 'digital-nomad', isNew: true },
-  { cat: 'new', name: 'OASIS 창업이민 (D-10-2 → D-8-4)', sub: '점수 설계·법인설립 연계', fee: 1100000, period: '4~8주', note: 'OASIS 교육 수강은 본인', url: '/oasis-startup', key: 'oasis', isNew: true },
+  { cat: 'new', name: 'K-STAR 비자트랙 (F-2-7S)', sub: '선정대학 추천자 거주 자격변경', fee: 550000, period: '3~6주', note: '', url: '/k-star', key: 'k-star', isNew: true },
+  { cat: 'new', name: '디지털노마드 (F-1-D)', sub: '사증발급 서류 준비·검토', fee: 440000, period: '2~4주', note: '', url: '/digital-nomad', key: 'digital-nomad', isNew: true },
+  { cat: 'new', name: 'OASIS 창업이민 (D-10-2 → D-8-4)', sub: '점수 설계·법인설립 연계', fee: 1100000, period: '4~8주', note: '창업이민 패키지', url: '/oasis-startup', key: 'oasis', isNew: true },
   { cat: 'new', name: '지역특화형 비자 (F-2-R · E-7-4R)', sub: '지자체 추천 및 자격변경', fee: 550000, period: '3~6주', note: '인구감소지역 거주·취업 조건', url: '/regional-visa', key: 'regional', isNew: true },
 
   // ---- 신규비자 상세페이지 추가 항목 (메인 가격표에는 표시되지 않음) ----
@@ -58,7 +58,7 @@ const PRICES = [
   { page: 'f2r', name: '동반가족 (F-3-1R)', sub: '배우자 · 미성년 자녀', fee: 330000, period: '주자격자와 동시', note: '1인 기준' },
   // 투자 상세페이지 추가 항목
   { page: 'fdi', name: '외국인투자신고 · 외투기업 등록', sub: '이미 법인이 있는 경우', fee: 550000, period: '1~2주', note: '' },
-  { page: 'fdi', name: '법인설립 + D-8-1 비자 패키지', sub: '설립부터 대표자 비자까지', fee: 1650000, period: '6~10주', note: '등기비용 별도' },
+  { page: 'fdi', name: '법인설립 + D-8-1 비자 패키지', sub: '설립부터 대표자 비자까지', fee: 1650000, period: '6~10주', note: '법무사 등기비용 별도' },
   { page: 'branch', name: 'D-7 주재원 비자 (지점 파견)', sub: '사증발급인정서', fee: 550000, period: '2~4주', note: '' },
   { page: 'liaison', name: 'D-7 주재원 비자 (연락사무소 파견)', sub: '사증발급인정서', fee: 550000, period: '2~4주', note: '' },
   { page: 'd8', name: 'D-8 체류자격 변경', sub: '국내 체류자 → D-8', fee: 1100000, period: '2~4주', note: '' },
@@ -72,13 +72,13 @@ const PRICES = [
   { page: 'iisre', name: '동반가족 (F-2)', sub: '배우자 · 미성년 자녀', fee: 330000, period: '주자격자와 동시', note: '1인 기준' },
 
   { cat: 'invest', name: '외국인투자기업 설립', sub: '외국인투자신고·법인설립 연계', fee: 1100000, period: '4~6주', note: '법무사 등기비용 별도', url: '/fdi-establishment', key: 'fdi' },
-  { cat: 'invest', name: '지사(지점) 설치', sub: '설치 신고 · 등기 · 사업자등록', fee: 880000, period: '3~5주', note: '법원 등기비용 별도', url: '/branch-setup', key: 'branch' },
+  { cat: 'invest', name: '지사(지점) 설치', sub: '설치 신고 · 등기 · 사업자등록', fee: 880000, period: '3~5주', note: '법무사 등기비용 별도', url: '/branch-setup', key: 'branch' },
   { cat: 'invest', name: '연락사무소 설치', sub: '설치 신고 · 고유번호 발급', fee: 550000, period: '2~4주', note: '', url: '/liaison-office', key: 'liaison' },
   { cat: 'invest', name: 'D-8 법인투자 · 파견비자', sub: '사증발급인정서 / 자격변경', fee: 1100000, period: '2~4주', note: '', url: '/d8-visa', key: 'd8' },
   { cat: 'invest', name: 'D-7 주재원비자', sub: '사증발급인정서 / 자격변경', fee: 550000, period: '2~4주', note: '', url: '/d7-expatriate', key: 'd7' },
   { cat: 'invest', name: '공익투자 이민 (IISPB)', sub: '거주(F-2) 자격변경', fee: 1100000, period: '4~8주', note: '', url: '/iispb-invest', key: 'iispb' },
   { cat: 'invest', name: '부동산투자 이민 (IISRE)', sub: '거주(F-2) 자격변경', fee: 1100000, period: '4~8주', note: '', url: '/iisre-realestate', key: 'iisre' },
-  { cat: 'invest', name: 'D-9 무역경영비자', sub: '무역업(D-9-1) · 개인사업자(D-9-4·5)', fee: 1100000, period: '3~5주', note: '무역협회 고유번호 발급 안내 포함', url: '/d9-trade', key: 'd9' },
+  { cat: 'invest', name: 'D-9 무역경영비자', sub: '무역업(D-9-1) · 개인사업자(D-9-4·5)', fee: 1100000, period: '3~5주', note: '무역협회 고유번호 발급 포함', url: '/d9-trade', key: 'd9' },
 
   { cat: 'work', name: 'E-7 전문취업비자', sub: '사증발급인정서 / 자격변경', fee: 550000, period: '3~6주', note: '고용사유서 작성 포함', url: '/e7-visa', key: 'e7' },
   { cat: 'work', name: 'E-6 예술흥행비자', sub: '공연 추천 · 사증발급인정서', fee: 550000, period: '3~5주', note: '', url: '/e6-visa', key: 'e6' },
@@ -97,7 +97,7 @@ const PRICES = [
   { page: 'c34', name: 'C-4 근무처 변경 · 추가', sub: '', fee: 330000, period: '1~2주', note: '' },
 
   { cat: 'marriage', name: 'F-6-1 국민의 배우자', sub: '사증발급인정서 / 자격변경', fee: 550000, period: '4~8주', note: '', url: '/f61-spouse', key: 'f61' },
-  { cat: 'marriage', name: 'F-6-2 자녀양육', sub: '자격변경 · 연장', fee: 550000, period: '4~8주', note: '', url: '/f62-childcare', key: 'f62' },
+  { cat: 'marriage', name: 'F-6-2 자녀양육', sub: '자격변경 · 연장', fee: 550000, period: '4~8주', note: '실태조사 대응 포함', url: '/f62-childcare', key: 'f62' },
   { cat: 'marriage', name: 'F-6-3 혼인단절', sub: '배우자 사망 · 이혼', fee: 550000, period: '4~8주', note: '실태조사 대응 포함', url: '/f63-divorce', key: 'f63' },
   { cat: 'marriage', name: 'F-1-5 결혼이민자 부모 초청', sub: '임신 · 자녀양육 · 인도적 사정', fee: 330000, period: '2~4주', note: '초청장 · 신원보증서 작성 포함', url: '/f15-parents', key: 'f15' },
   { page: 'f15', name: 'F-1-5 체류기간 연장', sub: '1회 1년', fee: 110000, period: '1~2주', note: '' },
@@ -146,7 +146,7 @@ const PRICES = [
   { cat: 'overseas', name: '국적회복', sub: '국적회복허가 신청', fee: 330000, period: '접수 후 1년 내외', note: '', url: '/nationality-restore', key: 'natrest' },
   { cat: 'overseas', name: '복수국적 (외국국적불행사 서약)', sub: '', fee: 330000, period: '1~2개월', note: '', url: '/dual-nationality', key: 'dual' },
   { cat: 'overseas', name: '귀화 (일반 · 간이)', sub: '귀화허가 신청', fee: 550000, period: '접수 후 1년 내외', note: '', url: '/naturalization', key: 'natg' },
-  { cat: 'overseas', name: 'H-2 → F-4 전환', sub: '동포 체류자격 통합 자격변경', fee: 110000, period: '1~3주', note: "정부 수수료 '27년 말까지 면제", url: '/h2-to-f4', key: 'h2f4' },
+  { cat: 'overseas', name: 'H-2 → F-4 전환', sub: '동포 체류자격 통합 자격변경', fee: 110000, period: '1~3주', note: "수수료 '27년 말까지 면제", url: '/h2-to-f4', key: 'h2f4' },
   { page: 'f4', name: 'H-2 → F-4 자격변경', sub: '기존 사업장 취업 특례 포함', fee: 330000, period: '2~4주', note: '' },
   { page: 'f4', name: 'F-4 체류기간 연장', sub: '한국어 입증 시 3년', fee: 165000, period: '1~3주', note: '' },
   { page: 'f4', name: '국적상실신고 + F-4 동시 진행', sub: '국적 정리부터 비자까지', fee: 495000, period: '2~3개월', note: '' },
