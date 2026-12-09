@@ -191,7 +191,6 @@ function renderPrices(cat) {
     <tr>
       <td class="name"><b>${p.name}${p.isNew ? '<span class="tag-new">NEW</span>' : ''}</b>${p.sub ? `<small>${p.sub}</small>` : ''}</td>
       <td class="fee">${won(p.fee)}<small>~</small></td>
-      <td class="period">${p.period}</td>
       <td class="note">${p.note || '-'}</td>
       <td class="go"><a href="#contact" data-topic="${p.name}">상담 신청</a></td>
     </tr>`).join('');
@@ -264,7 +263,6 @@ function initDetailPrice() {
       <tr>
         <td class="name"><b>${p.name}</b>${p.sub ? `<small>${p.sub}</small>` : ''}</td>
         <td class="fee">${won(p.fee)}<small>~</small></td>
-        <td class="period">${p.period}</td>
         <td class="note">${p.note || '-'}</td>
         <td class="go"><a href="#contact" data-topic="${p.name}">상담 신청</a></td>
       </tr>`).join('');

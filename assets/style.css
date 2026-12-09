@@ -211,7 +211,6 @@ ul{list-style:none}
 .price-table td.name small{color:var(--muted);font-size:13px}
 .price-table td.fee{font-weight:800;font-size:17px;white-space:nowrap}
 .price-table td.fee small{font-weight:500;color:var(--muted);font-size:12px;margin-left:2px}
-.price-table td.period{white-space:nowrap;color:var(--ink-2)}
 .price-table td.go{text-align:right}
 .price-table td.go a{display:inline-block;padding:8px 14px;border-radius:9px;background:var(--blue-50);color:var(--blue);font-weight:700;font-size:13.5px;white-space:nowrap}
 .price-table td.go a:hover{background:var(--blue);color:#fff}
@@ -312,7 +311,6 @@ ul{list-style:none}
   .price-table tr{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
   .price-table td{border:0;padding:0}
   .price-table td.name{grid-column:1/-1}
-  .price-table td.period::before{content:"소요 ";color:var(--muted);font-size:13px}
   .price-table td.note{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
   .price-table td.go{grid-column:1/-1;text-align:left}
   .price-table td.go a{display:block;text-align:center}
