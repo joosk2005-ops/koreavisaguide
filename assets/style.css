@@ -391,7 +391,7 @@ ul{list-style:none}
 .callout.red{background:#fff1f0;border-color:#ffc9c4;color:#8a1f12}
 .callout b{font-weight:800}
 
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f;list-style:none;padding:0;margin:0}
 .flow li{background:var(--bg-soft);border-radius:14px;padding:16px;font-size:14px;color:var(--ink-2)}
 .flow li::before{counter-increment:f;content:"STEP " counter(f);display:block;font-size:12px;font-weight:800;color:var(--blue);margin-bottom:4px}
 .flow li b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
