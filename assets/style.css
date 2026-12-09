@@ -498,3 +498,22 @@ ul{list-style:none}
 @keyframes popUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:420px){.pop-box{padding:28px 20px 0}.pop-foot{margin:0 -20px}.pop-box h2{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.pop.open,.pop-box{animation:none}}
+
+/* Language switcher */
+.langsw{position:relative}
+.langsw .lang{background:none;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:#fff;border:1px solid var(--line,#e5e8ec);border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.12);padding:6px;display:none;z-index:60}
+.langsw.open .lang-menu{display:block}
+@media (hover:hover){.langsw:hover .lang-menu,.langsw:focus-within .lang-menu{display:block}}
+.lang-menu a{display:block;padding:9px 12px;border-radius:8px;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.lang-menu a:hover{background:var(--bg-soft)}
+.lang-menu a[aria-current]{color:var(--blue);font-weight:700}
+.drawer-lang{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.drawer-lang a{padding:7px 11px;border-radius:999px;background:var(--bg-soft);font-size:13px;color:var(--ink-2)}
+.drawer-lang a[aria-current]{background:var(--blue);color:#fff;font-weight:700}
+
+/* Per-language typography */
+html:lang(en) body,html:lang(ru) body{word-break:normal;overflow-wrap:break-word}
+html:lang(zh-Hant) body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Pretendard Variable",sans-serif;word-break:normal}
+html:lang(zh-Hans) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Pretendard Variable",sans-serif;word-break:normal}
+html:lang(ja) body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo","Noto Sans JP","Pretendard Variable",sans-serif;word-break:normal;line-break:strict}

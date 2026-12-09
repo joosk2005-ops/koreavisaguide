@@ -19,17 +19,24 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="KOREA VISA GUIDE">
 <meta name="twitter:card" content="summary_large_image">
+<!-- @hreflang -->
 <link rel="alternate" hreflang="ko" href="https://koreavisaguide.com/">
-<link rel="alternate" hreflang="en" href="https://en.koreavisaguide.com/">
+<link rel="alternate" hreflang="en" href="https://koreavisaguide.com/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://koreavisaguide.com/zh-tw/">
+<link rel="alternate" hreflang="zh-Hans" href="https://koreavisaguide.com/zh-cn/">
+<link rel="alternate" hreflang="ru" href="https://koreavisaguide.com/ru/">
+<link rel="alternate" hreflang="ja" href="https://koreavisaguide.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://koreavisaguide.com/">
+<!-- /@hreflang -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=29">
+<link rel="stylesheet" href="assets/style.css?v=30">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LegalService","name":"행정사사무소 이룸 (KOREA VISA GUIDE)","url":"https://koreavisaguide.com/","telephone":"+82-10-2518-1363","address":{"@type":"PostalAddress","streetAddress":"시민대로 175 동안프라자빌딩 311호","addressLocality":"안양시 동안구","addressRegion":"경기도","addressCountry":"KR"},"areaServed":"KR"}
 </script>
 </head>
 <body>
-<a class="sr-only" href="#main">본문 바로가기</a>
+<a class="sr-only" href="#main"><!-- @skip -->본문 바로가기<!-- /@skip --></a>
 
 <!-- @header -->
 <!-- ===== Header ===== -->
@@ -56,9 +63,12 @@
       </ul>
     </nav>
     <div class="head-right">
-      <a class="lang" href="https://en.koreavisaguide.com/" hreflang="en" aria-label="English">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>EN
-      </a>
+      <div class="langsw">
+        <button type="button" class="lang" aria-haspopup="true" aria-expanded="false" aria-label="Language">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg><span><!-- @langcode -->KO<!-- /@langcode --></span>
+        </button>
+        <div class="lang-menu"><!-- @langs --><a href="/" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/zh-tw/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-cn/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/ru/" hreflang="ru" lang="ru">Русский</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><!-- /@langs --></div>
+      </div>
       <a class="btn-call" href="tel:+821025181363"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="txt">무료상담</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false"><span></span></button>
     </div>
@@ -397,7 +407,7 @@
   <a class="kakao" href="#" data-messenger="kakao">💬 카카오톡 상담</a>
 </div>
 
-<script src="assets/main.js?v=31" defer></script>
+<script src="assets/main.js?v=32" defer></script>
 <!-- /@footer -->
 </body>
 </html>

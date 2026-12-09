@@ -20,6 +20,10 @@ const MESSENGERS = {
 const FORM_ENDPOINT = 'https://formspree.io/f/mvkrppnb';
 const OFFICE_EMAIL = 'joosk1363@gmail.com';
 
+// 외국어 페이지: assets/i18n/<언어>.js 가 window.I18N 을 정의합니다 (한국어 페이지에는 없음).
+const I18N = window.I18N || null;
+const t = (k, ko) => (I18N && I18N.ui && I18N.ui[k] != null ? I18N.ui[k] : ko);
+
 // fee: 부가세 포함 원 단위(모든 금액은 '~' 시작가로 표시)
 // cat: 메인 가격표 탭 / key: 신규비자 카드·상세페이지 대표 항목 / page: 상세페이지에만 나오는 추가 항목
 const PRICES = [
@@ -167,6 +171,11 @@ const PRICES = [
   { page: 'crim', name: '형사처벌 후 체류허가 대응', sub: '판결문 분석 · 인도적 사유 소명', fee: 1650000, period: '1~2개월', note: '' },
   { page: 'crim', name: '자진출국 신고 · 사범심사', sub: '범칙금 · 입국규제 최소화', fee: 330000, period: '1~2주', note: '' }
 ];
+// 외국어: PRICES 순서대로 [업무명, 세부, 비고] 번역 적용
+if (I18N && I18N.prices) PRICES.forEach((p, i) => {
+  const x = I18N.prices[i]; if (!x) return;
+  p.name = x[0]; p.sub = x[1]; p.note = x[2];
+});
 
 const CATS = [
   { id: 'new', label: '신규비자' },
@@ -178,9 +187,9 @@ const CATS = [
   { id: 'overseas', label: '재외동포·국적' },
   { id: 'review', label: '사범심사' },
   { id: 'all', label: '전체' }
-];
+].map(c => ({ ...c, label: t('cat_' + c.id, c.label) }));
 
-const won = n => n.toLocaleString('ko-KR') + '원';
+const won = n => I18N ? '₩' + n.toLocaleString('en-US') : n.toLocaleString('ko-KR') + '원';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -192,7 +201,7 @@ function renderPrices(cat) {
       <td class="name"><b>${p.name}${p.isNew ? '<span class="tag-new">NEW</span>' : ''}</b>${p.sub ? `<small>${p.sub}</small>` : ''}</td>
       <td class="fee">${won(p.fee)}<small>~</small></td>
       <td class="note">${p.note || '-'}</td>
-      <td class="go"><a href="#contact" data-topic="${p.name}">상담 신청</a></td>
+      <td class="go"><a href="#contact" data-topic="${p.name}">${t('apply', '상담 신청')}</a></td>
     </tr>`).join('');
   $$('#priceTabs .tab').forEach(t => t.setAttribute('aria-selected', t.dataset.cat === cat));
 }
@@ -244,13 +253,13 @@ function initTopicSelect() {
     const a = e.target.closest('[data-topic]'); if (!a) return;
     const p = PRICES.find(x => x.name === a.dataset.topic);
     const sel = $('#topicSelect');
-    const labels = { invest: '투자·사업', work: '취업', study: '유학·구직', marriage: '결혼·가족', residence: '거주·영주', overseas: '재외동포·국적', review: '사범심사' };
-    const newLabels = { 'top-tier': 'Top-Tier', 'k-star': 'K-STAR', 'digital-nomad': '디지털노마드 (F-1-D)', oasis: 'OASIS 창업이민', regional: '지역특화형' };
+    const labels = t('topicCats', { invest: '투자·사업', work: '취업', study: '유학·구직', marriage: '결혼·가족', residence: '거주·영주', overseas: '재외동포·국적', review: '사범심사' });
+    const newLabels = t('topicNew', { 'top-tier': 'Top-Tier', 'k-star': 'K-STAR', 'digital-nomad': '디지털노마드 (F-1-D)', oasis: 'OASIS 창업이민', regional: '지역특화형' });
     const main = p && (p.cat ? p : PRICES.find(x => x.key === p.page));
     let label = main && (main.cat === 'new' ? newLabels[main.key] : labels[main.cat]);
     if (label) sel.value = label;
     const msg = $('#contactForm textarea');
-    if (!msg.value) msg.value = `[${a.dataset.topic}] 문의드립니다.\n`;
+    if (!msg.value) msg.value = `[${a.dataset.topic}] ${t('askAbout', '문의드립니다.')}\n`;
   });
 }
 
@@ -264,7 +273,7 @@ function initDetailPrice() {
         <td class="name"><b>${p.name}</b>${p.sub ? `<small>${p.sub}</small>` : ''}</td>
         <td class="fee">${won(p.fee)}<small>~</small></td>
         <td class="note">${p.note || '-'}</td>
-        <td class="go"><a href="#contact" data-topic="${p.name}">상담 신청</a></td>
+        <td class="go"><a href="#contact" data-topic="${p.name}">${t('apply', '상담 신청')}</a></td>
       </tr>`).join('');
   });
   // 상세페이지 상단 요약 가격
@@ -299,7 +308,7 @@ function initSearch() {
   input.addEventListener('input', () => {
     const q = norm(input.value); active = -1;
     results = q ? index.filter(r => norm(r.t + r.group + (extra[r.href] || '')).includes(q)).slice(0, 8) : [];
-    if (q && !results.length) results = [{ t: '찾는 업무가 없나요? 무료상담으로 문의하기', href: '#contact', group: '상담' }];
+    if (q && !results.length) results = [{ t: t('searchNone', '찾는 업무가 없나요? 무료상담으로 문의하기'), href: '#contact', group: t('consult', '상담') }];
     draw();
   });
   input.addEventListener('keydown', e => {
@@ -342,6 +351,20 @@ function initDrawer() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 }
 
+/* ---------- Language switcher ---------- */
+function initLang() {
+  const sw = $('.langsw'); if (!sw) return;
+  const btn = $('.lang', sw);
+  btn.addEventListener('click', () => { const o = sw.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', e => { if (!e.target.closest('.langsw')) { sw.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+  const panel = $('.drawer-panel');
+  if (panel) {
+    const row = document.createElement('div'); row.className = 'drawer-lang';
+    row.innerHTML = $('.lang-menu', sw).innerHTML;
+    panel.appendChild(row);
+  }
+}
+
 /* ---------- Misc ---------- */
 function initMisc() {
   const header = $('#header');
@@ -368,16 +391,16 @@ function openQr(m) {
   if (!d) {
     d = document.createElement('div');
     d.id = 'qrModal'; d.className = 'qr-modal'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-    d.innerHTML = '<div class="qr-box"><button type="button" class="qr-close" aria-label="닫기">×</button><b class="qr-title"></b>' +
-      '<img alt="" width="220" height="220"><p>휴대폰 카메라나 메신저 앱으로 QR을 스캔해 주세요.<br>모바일에서는 이미지를 길게 눌러 저장한 뒤 앱에서 불러올 수 있습니다.</p>' +
-      '<a class="btn btn-ghost" href="tel:+821025181363">전화로 상담하기</a></div>';
+    d.innerHTML = '<div class="qr-box"><button type="button" class="qr-close" aria-label="' + t('close', '닫기') + '">×</button><b class="qr-title"></b>' +
+      '<img alt="" width="220" height="220"><p>' + t('qrHelp', '휴대폰 카메라나 메신저 앱으로 QR을 스캔해 주세요.<br>모바일에서는 이미지를 길게 눌러 저장한 뒤 앱에서 불러올 수 있습니다.') + '</p>' +
+      '<a class="btn btn-ghost" href="tel:+821025181363">' + t('qrCall', '전화로 상담하기') + '</a></div>';
     document.body.appendChild(d);
     const close = () => d.classList.remove('open');
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('.qr-close')) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
-  d.querySelector('.qr-title').textContent = m.name + ' 상담';
-  const img = d.querySelector('img'); img.src = m.qr; img.alt = m.name + ' QR 코드';
+  d.querySelector('.qr-title').textContent = m.name + ' ' + t('qrTitle', '상담');
+  const img = d.querySelector('img'); img.src = m.qr; img.alt = m.name + ' QR';
   d.classList.add('open');
   d.querySelector('.qr-close').focus();
 }
@@ -391,18 +414,18 @@ async function submitContact(e) {
   msg.className = 'form-msg'; msg.textContent = '';
   if (!f.reportValidity()) return;
   const data = new FormData(f);
-  data.append('_subject', '[KOREA VISA GUIDE 상담] ' + f.elements.name.value.trim() + ' · ' + f.elements.topic.value);
+  data.append('_subject', '[KOREA VISA GUIDE 상담' + (I18N ? '·' + I18N.code.toUpperCase() : '') + '] ' + f.elements.name.value.trim() + ' · ' + f.elements.topic.value);
   data.append('page', location.href);
   const label = btn.textContent;
-  btn.disabled = true; btn.textContent = '보내는 중…';
+  btn.disabled = true; btn.textContent = t('sending', '보내는 중…');
   try {
     const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(res.status);
     f.reset();
-    msg.textContent = '상담 신청이 접수되었습니다. 확인 후 남겨주신 연락처로 연락드리겠습니다.'; msg.className = 'form-msg ok';
+    msg.textContent = t('sent', '상담 신청이 접수되었습니다. 확인 후 남겨주신 연락처로 연락드리겠습니다.'); msg.className = 'form-msg ok';
     if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { method: 'consultation_form', service: data.get('topic') });
   } catch (err) {
-    msg.textContent = '전송에 실패했습니다. ' + OFFICE_EMAIL + ' 또는 전화(010-2518-1363)·메신저로 문의해 주세요.'; msg.className = 'form-msg err';
+    msg.textContent = t('failed', '전송에 실패했습니다. {email} 또는 전화(010-2518-1363)·메신저로 문의해 주세요.').replace('{email}', OFFICE_EMAIL); msg.className = 'form-msg err';
   } finally { btn.disabled = false; btn.textContent = label; }
 }
 
@@ -434,14 +457,14 @@ function initPopup() {
   d.className = 'pop'; d.id = 'welcomePop';
   d.innerHTML =
     '<div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">' +
-      '<button type="button" class="pop-x" aria-label="닫기">×</button>' +
+      '<button type="button" class="pop-x" aria-label="' + t('close', '닫기') + '">×</button>' +
       '<span class="pop-label">FREE CONSULTATION</span>' +
-      '<h2 id="popTitle">비자 고민, <em>무료로 먼저</em><br>상담받아 보세요</h2>' +
-      '<p class="pop-desc">가능한 체류자격과 진행 절차, 최종 비용까지<br>행정사가 직접 확인해 안내해 드립니다.</p>' +
+      '<h2 id="popTitle">' + t('popTitle', '비자 고민, <em>무료로 먼저</em><br>상담받아 보세요') + '</h2>' +
+      '<p class="pop-desc">' + t('popDesc', '가능한 체류자격과 진행 절차, 최종 비용까지<br>행정사가 직접 확인해 안내해 드립니다.') + '</p>' +
       '<div class="pop-ms">' + ms.map(([k, n]) => `<a href="#" data-messenger="${k}" class="pm-${k}">${icon(k)}${n}</a>`).join('') + '</div>' +
-      '<a class="btn btn-primary pop-cta" href="#contact">무료상담 신청하기</a>' +
-      '<a class="pop-tel" href="tel:+821025181363">전화 상담 010-2518-1363</a>' +
-      '<div class="pop-foot"><button type="button" class="pop-today">오늘 하루 보지 않기</button><button type="button" class="pop-close">닫기</button></div>' +
+      '<a class="btn btn-primary pop-cta" href="#contact">' + t('popCta', '무료상담 신청하기') + '</a>' +
+      '<a class="pop-tel" href="tel:+821025181363">' + t('popTel', '전화 상담') + ' +82-10-2518-1363</a>' +
+      '<div class="pop-foot"><button type="button" class="pop-today">' + t('popToday', '오늘 하루 보지 않기') + '</button><button type="button" class="pop-close">' + t('close', '닫기') + '</button></div>' +
     '</div>';
   document.body.appendChild(d);
 
@@ -473,5 +496,6 @@ initDetailPrice();
 initToc();
 initSearch();
 initDrawer();
+initLang();
 initGnb();
 initMisc();
