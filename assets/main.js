@@ -80,7 +80,7 @@ const PRICES = [
   { cat: 'invest', name: '부동산투자 이민 (IISRE)', sub: '거주(F-2) 자격변경', fee: 1100000, period: '4~8주', note: '', url: '/iisre-realestate', key: 'iisre' },
   { cat: 'invest', name: 'D-9 무역경영비자', sub: '무역업(D-9-1) · 개인사업자(D-9-4·5)', fee: 1100000, period: '3~5주', note: '무역협회 고유번호 발급 포함', url: '/d9-trade', key: 'd9' },
 
-  { cat: 'work', name: 'E-7 전문취업비자', sub: '사증발급인정서 / 자격변경', fee: 550000, period: '3~6주', note: '고용사유서 작성 포함', url: '/e7-visa', key: 'e7' },
+  { cat: 'work', name: 'E-7 전문취업비자', sub: '사증발급인정서 / 자격변경', fee: 550000, period: '3~6주', note: '', url: '/e7-visa', key: 'e7' },
   { cat: 'work', name: 'E-6 예술흥행비자', sub: '공연 추천 · 사증발급인정서', fee: 550000, period: '3~5주', note: '', url: '/e6-visa', key: 'e6' },
   { cat: 'work', name: 'F-2-R · E-7-4R 비자', sub: '지자체 추천 · 자격변경', fee: 330000, period: '3~6주', note: '', url: '/f2r-e74r', key: 'f2r' },
   { cat: 'work', name: 'E-7-4 숙련기능인력', sub: 'E-9 · E-10 · H-2 → E-7-4 자격변경', fee: 330000, period: '3~6주', note: '점수 진단 포함', url: '/e74-skilled', key: 'e74' },
