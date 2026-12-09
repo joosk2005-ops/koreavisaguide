@@ -30,6 +30,12 @@ const LANGS = [
   { dir: 'ja', html: 'ja', label: '日本語', short: 'JA', locale: 'ja_JP', suffix: '韓国ビザ代行 IROOM', org: 'IROOM 行政士事務所', addr: ADDR_EN },
 ];
 
+// ===== Google Analytics 4 (속성 koreavisaguide.com, 계정 "행정사사무소 이룸") =====
+const GA_ID = 'G-QNWJ43V2Z6';
+const GA = `<!-- @ga --><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script><!-- /@ga -->`;
+const withGa = html => html.replace(/\n?<!-- @ga -->[\s\S]*?<!-- \/@ga -->/, '').replace(/(<meta charset="utf-8">)/, `$1\n${GA}`);
+
 // ===== 검색엔진용 구조화 데이터 (JSON-LD) =====
 const strip = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const ld = obj => `<script type="application/ld+json">\n${JSON.stringify(obj).replace(/</g, '\\u003c')}\n</script>`;
@@ -76,7 +82,7 @@ const detailLd = (l, body, meta, url) => {
   return ld({ '@context': 'https://schema.org', '@graph': graph });
 };
 // 메인 <head>: 구조화 데이터 교체 + og:locale
-const seoHead = (html, l) => html
+const seoHead = (html, l) => withGa(html)
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => mainLd(l, html))
   .replace(/\n<meta property="og:locale(:alternate)?" content="[^"]*">/g, '')
   .replace(/(<meta property="og:type" content="[^"]*">)/, `$1\n${ogLocale(l)}`);
@@ -159,6 +165,7 @@ function buildLang(l) {
 <html lang="${l.html}">
 <head>
 <meta charset="utf-8">
+${GA}
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${meta.title} | ${l.suffix}</title>
 <meta name="description" content="${meta.description}">
