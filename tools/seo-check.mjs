@@ -50,7 +50,7 @@ for (const r of await pool(extra, 8, async u => ({ u, ...(await get(u)) })))
   if (r.status >= 400 || r.status === 0) err(r.u, `깨진 내부 링크 (응답 ${r.status})`);
 
 const byLang = {};
-for (const u of urls) { const l = (u.replace(SITE + '/', '').match(/^(en|zh-tw|zh-cn|ru|ja)\//) || [, 'ko'])[1]; byLang[l] = (byLang[l] || 0) + 1; }
+for (const u of urls) { const l = (u.replace(SITE + '/', '').match(/^(en|zh-tw|zh-cn|ru|ja|vi)\//) || [, 'ko'])[1]; byLang[l] = (byLang[l] || 0) + 1; }
 console.log('사이트맵 주소', urls.length, JSON.stringify(byLang));
 errors.forEach(e => console.log('오류 ', e));
 warns.slice(0, 30).forEach(w => console.log('경고 ', w));

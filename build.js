@@ -28,6 +28,7 @@ const LANGS = [
   { dir: 'zh-cn', html: 'zh-Hans', label: '简体中文', short: '简中', locale: 'zh_CN', suffix: '韩国签证代办 IROOM', org: 'IROOM 行政士事务所', addr: ADDR_EN },
   { dir: 'ru', html: 'ru', label: 'Русский', short: 'RU', locale: 'ru_RU', suffix: 'Виза в Корею IROOM', org: 'Административное бюро IROOM', addr: ADDR_EN },
   { dir: 'ja', html: 'ja', label: '日本語', short: 'JA', locale: 'ja_JP', suffix: '韓国ビザ代行 IROOM', org: 'IROOM 行政士事務所', addr: ADDR_EN },
+  { dir: 'vi', html: 'vi', label: 'Tiếng Việt', short: 'VI', locale: 'vi_VN', suffix: 'Dịch vụ visa Hàn Quốc IROOM', org: 'Văn phòng Hành chính sư IROOM', addr: ADDR_EN },
 ];
 
 // ===== Google Analytics 4 (속성 koreavisaguide.com, 계정 "행정사사무소 이룸") =====

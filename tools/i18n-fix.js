@@ -5,7 +5,7 @@ const load = c => { global.window = {}; delete require.cache[require.resolve(R +
 const en = load('en');
 const enIndex = fs.readFileSync(R + '/i18n/en/index.html', 'utf8');
 const quick = enIndex.match(/<!-- Quick menu[\s\S]*?<\/nav>/)[0];
-for (const c of ['zh-tw', 'zh-cn', 'ru', 'ja']) {
+for (const c of ['zh-tw', 'zh-cn', 'ru', 'ja', 'vi']) {
   const L = load(c);
   const ip = R + '/i18n/' + c + '/index.html';
   if (fs.existsSync(ip)) {
